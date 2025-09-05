@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Invoice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .invoice-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .logo-section {
+            flex: 1;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #232f3e;
+            margin-bottom: 5px;
+        }
+        .address {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .invoice-header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .invoice-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #232f3e;
+            margin-bottom: 15px;
+        }
+        .invoice-details-section {
+            text-align: right;
+        }
+        .detail-item {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #0066c0; /* Blue color for labels */
+        }
+        .time {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            margin-top: 25px;
+        }
+        .products-table th {
+            background-color: #f2f2f2;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            color: #0066c0; /* Blue color for table headers */
+        }
+        .products-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .totals {
+            width: 100%;
+            margin-left: auto;
+            margin-bottom: 25px;
+            max-width: 300px;
+        }
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+        .totals-label {
+            font-weight: bold;
+            color: #0066c0; /* Blue color for totals labels */
+        }
+        .grand-total {
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 2px solid #ddd;
+            padding-top: 10px;
+            color: #232f3e;
+        }
+        .payment-info {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .payment-info .detail-label {
+            color: #0066c0; /* Blue color for payment info labels */
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            line-height: 1.6;
+        }
+        a{
+            text-decoration: none;
+            color: #232f3e;
+        }
+        .contact {
+            color: #0066c0;
+            text-decoration: none;
+        }
+        .thank-you {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+            color: #232f3e;
+        }
+        .divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 15px 0;
+        }
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+            }
+            .invoice-header-right {
+                align-items: flex-start;
+                margin-top: 15px;
+            }
+            .invoice-details-section {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://1000logos.net/wp-content/uploads/2016/10/Amazon-Logo-2000.png"width="100px;">
+                </div>
+                <div class="address">47W 13th st,<br> New york, NY 10011, USA<br>
+                Customer-support no: <a href="tel:+1-808-857-5090">+1-808-857-5090</a><br> | www.amazon.com</div>
+            </div>
+            <div class="invoice-header-right">
+                <div class="invoice-title">INVOICE</div>
+                <div class="invoice-details-section">
+                    <div class="detail-item">
+                        <span class="detail-label">INVOICE #</span> 123PQR456
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">DATE</span> Sep-05-2025
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">FOR</span> Some Work
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">P.O. #</span> 0982YX7654
+                    </div>
+                    <div class="time" id="current-time">8:31PM</div>
+                </div>
+            </div>
+        </div>
+
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Product 1</td>
+                    <td>1</td>
+                    <td>$ 105.00</td>
+                    <td>$ 105.00</td>
+                </tr>
+                <tr>
+                    <td>Product 2</td>
+                    <td>2</td>
+                    <td>$ 106.04</td>
+                    <td>$ 212.08</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="totals">
+            <div class="totals-row">
+                <span class="totals-label">Total</span>
+                <span>$317.08</span>
+            </div>
+            <div class="totals-row">
+                <span class="totals-label">Tax</span>
+                <span>$61.69</span>
+            </div>
+            <div class="totals-row grand-total">
+                <span class="totals-label">Grand Total</span>
+                <span>$378.77</span>
+            </div>
+        </div>
+
+        <div class="payment-info">
+            <div>Make all checks payable to Amazon.com</div>
+            <div class="detail-item">
+                <span class="detail-label">Payment Terms:</span> 2 Days
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Due Date:</span> Sep-05-2025
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">VAT ID:</span> 12-3456789
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer">
+            <div>If you have any questions concerning this invoice, contact</div>
+            <div>
+                <a href="#" class="contact">Customer Service</a> | <a href="tel:+1-808-857-5090">+1-808-857-5090</a>
+                <a href="mailto:customerservice@amazon.com" class="contact">customerservice@amazon.com</a>
+            </div>
+            <div class="thank-you">THANK YOU FOR YOUR BUSINESS!</div>
+        </div>
+    </div>
+
+    <script>
+        // Update time dynamically
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('current-time');
+            const hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const formattedHours = (hours % 12 || 12).toString();
+            timeElement.textContent = `${formattedHours}:${minutes}${ampm}`;
+        }
+        
+        // Update time immediately and then every minute
+        updateTime();
+        setInterval(updateTime, 60000);
+    </script>
+</body>
+</html>
